@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>حيّنا — بلاغات الحي</title>
 <meta name="description" content="بلّغ عن مشكلة في حيّك بصورة وموقع، وشوف بلاغات الناس التانية، واعرف إيه اللي اتحل." />
+<meta name="theme-color" content="#101B3B" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -24,52 +25,236 @@
   </div>
 </header>
 
-<main class="wrap">
-  <section class="intro">
-    <h1>إيه المشكلة اللي مضايقاك في الشارع؟</h1>
+<div class="topbg">
+<section class="hero wrap">
+  <div class="hero-text">
+    <h1>إيه المشكلة اللي مضايقاك في <span class="accent">الشارع</span>؟</h1>
     <p>صوّرها، حدّد مكانها، وابعتها. البلاغات بتظهر لكل الناس في الحي، واللي عنده نفس المشكلة بيدوس «أنا كمان» فبتطلع فوق.</p>
-  </section>
+    <div class="hero-cta">
+      <button class="btn primary big" id="heroReport" type="button">بلّغ عن مشكلة</button>
+      <a class="btn ghost-light big" href="#reports">شوف بلاغات حيّك</a>
+    </div>
+  </div>
 
+  <div class="scene tilt-scene" role="img" aria-label="مشهد لشارع في الحي: حفرة ولمبة مطفية وزبالة، بينزل بلاغ فبتتصلح الحفرة واللمبة تنور والزبالة تتشال">
+    <svg class="scene-svg" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0C1531" />
+          <stop offset=".62" stop-color="#16224A" />
+          <stop offset="1" stop-color="#22305E" />
+        </linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#FFC37A" stop-opacity=".85" />
+          <stop offset=".55" stop-color="#FF9E45" stop-opacity=".35" />
+          <stop offset="1" stop-color="#FF9E45" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="moonglow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#F4E9C8" stop-opacity=".5" />
+          <stop offset="1" stop-color="#F4E9C8" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- السماء -->
+      <rect width="640" height="420" fill="url(#sky)" />
+
+      <!-- نجوم -->
+      <g fill="#E8EDFF">
+        <circle class="star s1" cx="60" cy="46" r="1.8" />
+        <circle class="star s2" cx="150" cy="30" r="1.3" />
+        <circle class="star s3" cx="250" cy="60" r="1.6" />
+        <circle class="star s4" cx="330" cy="28" r="1.2" />
+        <circle class="star s5" cx="430" cy="52" r="1.7" />
+        <circle class="star s6" cx="520" cy="34" r="1.3" />
+        <circle class="star s7" cx="590" cy="70" r="1.5" />
+        <circle class="star s8" cx="205" cy="95" r="1.1" />
+        <circle class="star s9" cx="480" cy="100" r="1.1" />
+      </g>
+
+      <!-- قمر -->
+      <circle cx="556" cy="58" r="34" fill="url(#moonglow)" />
+      <circle cx="556" cy="58" r="17" fill="#F4E9C8" />
+      <circle cx="550" cy="53" r="3.4" fill="#E3D5AC" />
+      <circle cx="561" cy="64" r="2.4" fill="#E3D5AC" />
+
+      <!-- سحابتين -->
+      <g class="cloud c1" fill="#2B3A6B" opacity=".8">
+        <ellipse cx="120" cy="88" rx="34" ry="10" />
+        <ellipse cx="145" cy="80" rx="24" ry="9" />
+      </g>
+      <g class="cloud c2" fill="#2B3A6B" opacity=".6">
+        <ellipse cx="380" cy="66" rx="28" ry="8" />
+        <ellipse cx="402" cy="60" rx="20" ry="7" />
+      </g>
+
+      <!-- عمارات -->
+      <g>
+        <rect x="18" y="150" width="120" height="180" rx="6" fill="#1B2850" />
+        <rect x="150" y="120" width="140" height="210" rx="6" fill="#222F5C" />
+        <rect x="302" y="165" width="110" height="165" rx="6" fill="#1B2850" />
+        <rect x="424" y="138" width="130" height="192" rx="6" fill="#222F5C" />
+        <rect x="566" y="175" width="80" height="155" rx="6" fill="#1B2850" />
+        <!-- شبابيك مطفية -->
+        <g fill="#33406E">
+          <rect x="36" y="170" width="18" height="22" rx="2" /><rect x="66" y="170" width="18" height="22" rx="2" /><rect x="96" y="170" width="18" height="22" rx="2" />
+          <rect x="36" y="210" width="18" height="22" rx="2" /><rect x="66" y="210" width="18" height="22" rx="2" /><rect x="96" y="210" width="18" height="22" rx="2" />
+          <rect x="36" y="250" width="18" height="22" rx="2" /><rect x="66" y="250" width="18" height="22" rx="2" /><rect x="96" y="250" width="18" height="22" rx="2" />
+          <rect x="168" y="140" width="20" height="24" rx="2" /><rect x="200" y="140" width="20" height="24" rx="2" /><rect x="232" y="140" width="20" height="24" rx="2" />
+          <rect x="168" y="184" width="20" height="24" rx="2" /><rect x="200" y="184" width="20" height="24" rx="2" /><rect x="232" y="184" width="20" height="24" rx="2" />
+          <rect x="168" y="228" width="20" height="24" rx="2" /><rect x="200" y="228" width="20" height="24" rx="2" /><rect x="232" y="228" width="20" height="24" rx="2" />
+          <rect x="168" y="272" width="20" height="24" rx="2" /><rect x="200" y="272" width="20" height="24" rx="2" /><rect x="232" y="272" width="20" height="24" rx="2" />
+          <rect x="318" y="185" width="16" height="20" rx="2" /><rect x="346" y="185" width="16" height="20" rx="2" /><rect x="374" y="185" width="16" height="20" rx="2" />
+          <rect x="318" y="222" width="16" height="20" rx="2" /><rect x="346" y="222" width="16" height="20" rx="2" /><rect x="374" y="222" width="16" height="20" rx="2" />
+          <rect x="318" y="259" width="16" height="20" rx="2" /><rect x="346" y="259" width="16" height="20" rx="2" /><rect x="374" y="259" width="16" height="20" rx="2" />
+          <rect x="442" y="158" width="18" height="22" rx="2" /><rect x="472" y="158" width="18" height="22" rx="2" /><rect x="502" y="158" width="18" height="22" rx="2" />
+          <rect x="442" y="198" width="18" height="22" rx="2" /><rect x="472" y="198" width="18" height="22" rx="2" /><rect x="502" y="198" width="18" height="22" rx="2" />
+          <rect x="442" y="238" width="18" height="22" rx="2" /><rect x="472" y="238" width="18" height="22" rx="2" /><rect x="502" y="238" width="18" height="22" rx="2" />
+          <rect x="582" y="195" width="16" height="20" rx="2" /><rect x="610" y="195" width="16" height="20" rx="2" />
+          <rect x="582" y="232" width="16" height="20" rx="2" /><rect x="610" y="232" width="16" height="20" rx="2" />
+        </g>
+        <!-- شبابيك منورة (بتنور في آخر المشهد) -->
+        <g class="windows-lit" fill="#FFD489">
+          <rect x="66" y="170" width="18" height="22" rx="2" />
+          <rect x="36" y="250" width="18" height="22" rx="2" />
+          <rect x="200" y="140" width="20" height="24" rx="2" />
+          <rect x="232" y="228" width="20" height="24" rx="2" />
+          <rect x="168" y="272" width="20" height="24" rx="2" />
+          <rect x="346" y="222" width="16" height="20" rx="2" />
+          <rect x="318" y="259" width="16" height="20" rx="2" />
+          <rect x="472" y="158" width="18" height="22" rx="2" />
+          <rect x="502" y="238" width="18" height="22" rx="2" />
+          <rect x="610" y="232" width="16" height="20" rx="2" />
+        </g>
+      </g>
+
+      <!-- الرصيف والشارع -->
+      <rect x="0" y="330" width="640" height="14" fill="#3A4670" />
+      <rect x="0" y="344" width="640" height="76" fill="#2A3560" />
+      <rect x="0" y="344" width="640" height="4" fill="#46527E" />
+      <g fill="#F2D06B" opacity=".85">
+        <rect x="30" y="378" width="44" height="6" rx="3" />
+        <rect x="120" y="378" width="44" height="6" rx="3" />
+        <rect x="210" y="378" width="44" height="6" rx="3" />
+        <rect x="300" y="378" width="44" height="6" rx="3" />
+        <rect x="390" y="378" width="44" height="6" rx="3" />
+        <rect x="480" y="378" width="44" height="6" rx="3" />
+        <rect x="570" y="378" width="44" height="6" rx="3" />
+      </g>
+
+      <!-- شجرة صغيرة -->
+      <g>
+        <rect x="70" y="296" width="8" height="34" rx="3" fill="#4A3B2A" />
+        <circle cx="74" cy="284" r="24" fill="#1F5C43" />
+        <circle cx="60" cy="296" r="16" fill="#276B4E" />
+        <circle cx="90" cy="296" r="15" fill="#276B4E" />
+      </g>
+
+      <!-- عمود النور -->
+      <g>
+        <rect x="480" y="196" width="10" height="136" rx="4" fill="#39456F" />
+        <path d="M485 198 Q485 178 512 178 L524 178" stroke="#39456F" stroke-width="9" fill="none" stroke-linecap="round" />
+        <ellipse class="lamp-glow" cx="530" cy="238" rx="86" ry="66" fill="url(#glow)" />
+        <circle cx="530" cy="186" r="12" fill="#39456F" />
+        <circle class="lamp-bulb" cx="530" cy="188" r="8" fill="#FFD98F" />
+        <ellipse class="light-pool" cx="530" cy="330" rx="70" ry="9" fill="#FFBE6E" opacity=".35" />
+      </g>
+
+      <!-- الزبالة (بتتشال) -->
+      <g class="trash">
+        <ellipse cx="150" cy="334" rx="34" ry="6" fill="#1A2244" />
+        <path d="M132 332 Q128 306 148 302 Q168 306 164 332 Z" fill="#2E3A2E" />
+        <path d="M148 306 Q146 296 154 294 Q162 296 160 306" stroke="#2E3A2E" stroke-width="5" fill="none" stroke-linecap="round" />
+        <path d="M158 332 Q156 312 172 309 Q186 313 182 332 Z" fill="#37432F" />
+        <circle cx="140" cy="314" r="3" fill="#46543D" />
+        <circle cx="170" cy="320" r="2.6" fill="#46543D" />
+      </g>
+
+      <!-- شرارة مكان الزبالة -->
+      <g class="sparkle" fill="#FFD489">
+        <path d="M150 306 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5 Z" />
+        <circle cx="128" cy="318" r="2.4" />
+        <circle cx="172" cy="312" r="2" />
+      </g>
+
+      <!-- الحفرة (بتتصلح) -->
+      <g class="hole">
+        <ellipse cx="290" cy="392" rx="46" ry="13" fill="#141B38" />
+        <ellipse cx="290" cy="390" rx="34" ry="9" fill="#0B1026" />
+        <path d="M252 384 l-14 -7 M328 386 l16 -6 M262 400 l-12 7 M316 400 l14 6" stroke="#141B38" stroke-width="3" stroke-linecap="round" />
+      </g>
+      <!-- الفُلّة / الترقيعة -->
+      <g class="patch">
+        <ellipse cx="290" cy="391" rx="44" ry="12" fill="#3E4A74" />
+        <ellipse cx="290" cy="390" rx="44" ry="12" fill="none" stroke="#57648F" stroke-width="2" stroke-dasharray="6 6" />
+      </g>
+
+      <!-- البين (البلاغ) -->
+      <ellipse class="pin-shadow" cx="290" cy="392" rx="16" ry="4" fill="#0B1026" opacity=".5" />
+      <g class="pin">
+        <path d="M290 322 C272 322 260 336 260 352 C260 374 290 392 290 392 C290 392 320 374 320 352 C320 336 308 322 290 322 Z" fill="#EE6210" />
+        <circle cx="290" cy="351" r="11" fill="#fff" />
+        <path d="M285 351 l4 4 7 -8" stroke="#EE6210" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <circle class="ring r1" cx="290" cy="388" r="14" fill="none" stroke="#EE6210" stroke-width="3" />
+      <circle class="ring r2" cx="290" cy="388" r="14" fill="none" stroke="#FFB45E" stroke-width="2.4" />
+
+      <!-- شريطتا الحكاية -->
+      <g class="chip chip1">
+        <rect x="212" y="262" width="156" height="34" rx="17" fill="#FFFFFF" />
+        <text x="290" y="285" text-anchor="middle" font-size="17" font-weight="700" fill="#101B3B">بلاغك وصل</text>
+      </g>
+      <g class="chip chip2">
+        <rect x="222" y="262" width="136" height="34" rx="17" fill="#EE6210" />
+        <text x="290" y="285" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">الحي اتحل ✓</text>
+      </g>
+    </svg>
+  </div>
+</section>
+</div>
+
+<main class="wrap">
   <section class="stats" aria-label="ملخص البلاغات">
     <div><b id="stTotal">0</b><span>بلاغ</span></div>
     <div><b id="stOpen">0</b><span>في الانتظار</span></div>
     <div><b id="stDone">0</b><span>اتحل</span></div>
   </section>
 
-  <section class="filters" aria-label="فلترة البلاغات">
-    <label>
-      <span>النوع</span>
-      <select id="fType">
-        <option value="">كل الأنواع</option>
-        <option value="hole">حفرة</option>
-        <option value="lamp">لمبة</option>
-        <option value="garbage">زبالة</option>
-        <option value="water">مية</option>
-        <option value="walk">رصيف</option>
-        <option value="other">تاني</option>
-      </select>
-    </label>
-    <label>
-      <span>الحالة</span>
-      <select id="fStatus">
-        <option value="">كل الحالات</option>
-        <option value="new">جديد</option>
-        <option value="sent">اتبلغ</option>
-        <option value="done">اتحل</option>
-      </select>
-    </label>
-    <label class="wide">
-      <span>الترتيب</span>
-      <select id="fSort">
-        <option value="new">الأحدث</option>
-        <option value="top">الأهم</option>
-      </select>
-    </label>
-    <p class="count" id="count" role="status"></p>
-  </section>
+  <section id="reports" class="reports">
+    <div class="filters" aria-label="فلترة البلاغات">
+      <label>
+        <span>النوع</span>
+        <select id="fType">
+          <option value="">كل الأنواع</option>
+          <option value="hole">حفرة</option>
+          <option value="lamp">لمبة</option>
+          <option value="garbage">زبالة</option>
+          <option value="water">مية</option>
+          <option value="walk">رصيف</option>
+          <option value="other">تاني</option>
+        </select>
+      </label>
+      <label>
+        <span>الحالة</span>
+        <select id="fStatus">
+          <option value="">كل الحالات</option>
+          <option value="new">جديد</option>
+          <option value="sent">اتبلغ</option>
+          <option value="done">اتحل</option>
+        </select>
+      </label>
+      <label class="wide">
+        <span>الترتيب</span>
+        <select id="fSort">
+          <option value="new">الأحدث</option>
+          <option value="top">الأهم</option>
+        </select>
+      </label>
+      <p class="count" id="count" role="status"></p>
+    </div>
 
-  <section id="list" class="list" aria-live="polite"></section>
-  <p class="empty" id="empty" hidden>مفيش بلاغات مطابقة للفلتر ده. جرّب نوع تاني أو شيل الفلتر.</p>
+    <section id="list" class="list" aria-live="polite"></section>
+    <p class="empty" id="empty" hidden>مفيش بلاغات مطابقة للفلتر ده. جرّب نوع تاني أو شيل الفلتر.</p>
+  </section>
 </main>
 
 <footer class="foot wrap">
@@ -131,5 +316,47 @@
 </dialog>
 
 <script src="app.js"></script>
+<script>
+// لمسات الواجهة: زر البطل، وميلان ثلاثي الأبعاد خفيف للكروت والمشهد
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var heroBtn = document.getElementById('heroReport');
+  if (heroBtn) {
+    heroBtn.addEventListener('click', function () {
+      document.getElementById('form').showModal();
+    });
+  }
+
+  if (reduce || !window.matchMedia('(pointer: fine)').matches) return;
+
+  var MAX = 5;
+  var current = null;
+
+  function tilt(el, e) {
+    var r = el.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - 0.5;
+    var y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = 'perspective(720px) rotateY(' + (x * MAX).toFixed(2) + 'deg) rotateX(' + (-y * MAX).toFixed(2) + 'deg) translateY(-3px)';
+  }
+
+  function untilt() {
+    if (current) current.style.transform = '';
+    current = null;
+  }
+
+  document.addEventListener('pointermove', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('.card, .scene') : null;
+    if (el !== current) {
+      untilt();
+      current = el;
+    }
+    if (el) tilt(el, e);
+  });
+  document.addEventListener('pointercancel', untilt);
+  document.addEventListener('pointerleave', untilt);
+  document.getElementById('list').addEventListener('pointerleave', untilt);
+})();
+</script>
 </body>
 </html>
