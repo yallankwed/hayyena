@@ -115,3 +115,10 @@ body {
   .list { grid-template-columns: 1fr 1fr; }
   .intro h1 { font-size: 32px; }
 }
+/* موبايل: الفورم يفضل جوه الشاشة */
+.sheet { width: min(560px, calc(100vw - 24px)); max-width: calc(100vw - 24px); margin: auto; overflow-x: hidden; }
+.sheet form { grid-template-columns: minmax(0, 1fr); }
+.field { min-width: 0; }
+.field select, .field textarea, .field input { width: 100%; min-width: 0; max-width: 100%; }
+.row2 { grid-template-columns: minmax(0, 1fr) auto; }
+.field input[type=file] { font-size: 14px; }
