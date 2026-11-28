@@ -1159,7 +1159,7 @@ boot();
     x = Math.max(4, Math.min(96, v));
     ba.style.setProperty('--x', x.toFixed(2) + '%');
     if (handle) handle.setAttribute('aria-valuenow', String(Math.round(x)));
-    var p = (100 - x) / 100;
+    var p = x / 100;
     var step = p < 0.2 ? 0 : p < 0.5 ? 1 : p < 0.8 ? 2 : 3;
     ba.setAttribute('data-step', String(step));
     for (var i = 0; i < steps.length; i++) {
@@ -1223,9 +1223,9 @@ boot();
 
   function demo() {
     if (used) return;
-    tween(x, 10, 1400, function () {
+    tween(x, 90, 1400, function () {
       if (used) return;
-      tween(10, 52, 800, function () { if (!used) ba.classList.add('ready'); });
+      tween(90, 52, 800, function () { if (!used) ba.classList.add('ready'); });
     });
   }
 
