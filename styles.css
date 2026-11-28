@@ -1,0 +1,117 @@
+:root {
+  --ink: #101B3B;
+  --muted: #5A6478;
+  --line: #E6E3DE;
+  --bg: #F7F5F2;
+  --brand: #EE6210;
+  --hole: #C2410C;
+  --lamp: #D4A000;
+  --garbage: #1F8A4C;
+  --water: #2563EB;
+  --walk: #6B7280;
+  --other: #7C3AED;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  padding-bottom: 40px;
+}
+
+.wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 18px; }
+
+/* الهيدر */
+.top { background: var(--ink); color: #fff; padding: 16px 0; }
+.top-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand strong { font-size: 24px; display: block; line-height: 1.2; }
+.brand small { font-size: 13px; color: #C9D0E4; }
+.mark { width: 34px; height: 34px; border-radius: 10px; background: var(--brand); position: relative; flex: none; }
+.mark::after { content: ""; position: absolute; inset: 9px; border: 3px solid var(--ink); border-radius: 50%; }
+
+/* الأزرار */
+.btn { font: inherit; font-weight: 700; border: 0; border-radius: 12px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+.btn.primary { background: var(--brand); color: #fff; }
+.btn.ghost { background: #fff; color: var(--ink); border: 2px solid var(--line); }
+.btn:active { transform: translateY(1px); }
+
+/* المقدمة */
+.intro { padding: 26px 0 14px; }
+.intro h1 { font-size: 26px; line-height: 1.4; }
+.intro p { margin-top: 8px; color: var(--muted); }
+
+/* ملخص الأرقام */
+.stats { display: flex; gap: 10px; margin: 10px 0 18px; }
+.stats div { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
+.stats b { display: block; font-size: 24px; }
+.stats span { font-size: 13px; color: var(--muted); }
+
+/* الفلاتر */
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.filters select { font: inherit; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; background: #fff; color: var(--ink); }
+.filters .wide, .filters .count { grid-column: 1 / -1; }
+.filters .count { font-size: 13px; color: var(--muted); }
+
+/* البلاغات */
+.list { display: grid; gap: 14px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.card .photo { display: block; width: 100%; height: 190px; object-fit: cover; background: var(--bg); }
+.card .body { padding: 14px; border-top: 6px solid var(--line); }
+.card.hole .body { border-top-color: var(--hole); }
+.card.lamp .body { border-top-color: var(--lamp); }
+.card.garbage .body { border-top-color: var(--garbage); }
+.card.water .body { border-top-color: var(--water); }
+.card.walk .body { border-top-color: var(--walk); }
+.card.other .body { border-top-color: var(--other); }
+
+.tags { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.tag { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--bg); }
+.card.hole .tag { color: var(--hole); }
+.card.lamp .tag { color: #8A6A00; }
+.card.garbage .tag { color: var(--garbage); }
+.card.water .tag { color: var(--water); }
+.card.walk .tag { color: var(--walk); }
+.card.other .tag { color: var(--other); }
+.status { font-size: 12px; padding: 3px 10px; border-radius: 999px; color: var(--muted); border: 1px solid var(--line); }
+.status.sent { color: var(--water); border-color: #BFD3F7; }
+.status.done { color: var(--garbage); border-color: #B7E2C8; }
+
+.desc { font-weight: 700; font-size: 17px; }
+.meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.acts { display: flex; gap: 8px; margin-top: 12px; }
+.acts .like, .acts .next, .acts .share {
+  font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; flex: 1;
+  border-radius: 12px; border: 2px solid var(--line); background: #fff; color: var(--ink);
+  display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer;
+}
+.acts .like.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.acts .share { border-color: #B7E2C8; color: var(--garbage); }
+
+.empty { text-align: center; color: var(--muted); padding: 30px 0; }
+.foot { margin-top: 26px; font-size: 13px; color: var(--muted); }
+
+/* فورم البلاغ */
+.sheet { border: 0; border-radius: 18px; padding: 0; width: min(560px, 94vw); }
+.sheet::backdrop { background: rgba(16, 27, 59, .55); }
+.sheet form { padding: 20px; display: grid; gap: 14px; }
+.sheet h2 { font-size: 22px; }
+.hint { font-size: 13px; color: var(--muted); margin-top: -8px; }
+.field { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.field select, .field textarea, .field input { font: inherit; font-size: 16px; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; }
+.field textarea { resize: vertical; }
+.row2 { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+#photoPrev { width: 100%; max-height: 200px; object-fit: cover; border-radius: 12px; }
+.actions { display: flex; gap: 8px; }
+.actions .btn { flex: 1; }
+.msg { font-size: 13px; color: var(--brand); min-height: 18px; }
+
+@media (min-width: 720px) {
+  .filters { grid-template-columns: repeat(3, 1fr); }
+  .list { grid-template-columns: 1fr 1fr; }
+  .intro h1 { font-size: 32px; }
+}
