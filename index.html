@@ -353,11 +353,12 @@
 </main>
 
 <footer class="foot wrap">
-  <p><strong>نسخة تجريبية.</strong> البلاغات هنا بتتخزن على جهازك إنت بس، ومش بتوصل للمحافظة لوحدها. البيانات اللي بتشوفها للعرض، والأرقام مش حقيقية.</p>
+  <p><strong>نسخة تجريبية.</strong> <span id="liveNote">بنحمّل البلاغات…</span></p>
 </footer>
 
 <dialog id="form" class="sheet">
   <form id="reportForm">
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
     <h2>بلاغ جديد</h2>
     <p class="hint">صورة واحدة واضحة، ومكان تقدر توصله، تكفي عشان البلاغ يتحل.</p>
 
