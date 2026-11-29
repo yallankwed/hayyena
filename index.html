@@ -6,10 +6,26 @@
 <title>حيّنا — بلاغات الحي</title>
 <meta name="description" content="بلّغ عن مشكلة في حيّك بصورة وموقع، وشوف بلاغات الناس التانية، واعرف إيه اللي اتحل." />
 <meta name="theme-color" content="#101B3B" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="fonts-400.css" />
+<link rel="stylesheet" href="fonts-600.css" />
+<link rel="stylesheet" href="fonts-700.css" />
 <link rel="stylesheet" href="styles.css" />
+<script>
+// نجرّب الـ 3D بس لو الجهاز يقدر: WebGL شغال، مفيش تقليل حركة، وجهاز مش ضعيف جدًا
+(function () {
+  try {
+    var d = document.documentElement;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var force = /[?&]force3d/.test(location.search);
+    if (!force && navigator.deviceMemory && navigator.deviceMemory <= 2) return;
+    if (!force && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) return;
+    var c = document.createElement('canvas');
+    var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+    if (!gl) return;
+    d.className += ' try3d';
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <header class="top">
@@ -25,6 +41,76 @@
   </div>
 </header>
 
+<section class="story" id="story" aria-label="حيّنا: حكاية بلاغ في الشارع">
+  <div class="stage" id="stage">
+    <canvas id="c3d" aria-hidden="true"></canvas>
+    <div class="vignette"></div>
+    <div class="s-progress" id="sBar"></div>
+
+    <section class="s-panel" data-i="0">
+      <div class="s-inner">
+        <h1>إيه المشكلة اللي مضايقاك في <span class="hl">الشارع</span>؟</h1>
+        <p class="s-lead">صوّرها، حدّد مكانها، وابعتها. البلاغات بتظهر لكل الناس في الحي، واللي عنده نفس المشكلة بيدوس «أنا كمان» فبتطلع فوق.</p>
+        <div class="s-btns">
+          <button class="s-btn primary" type="button" data-open-form>بلّغ عن مشكلة</button>
+          <a class="s-btn ghost" href="#reports">شوف بلاغات حيّك</a>
+        </div>
+        <div class="s-hint"><span class="arrow">↓</span> اسكرول لتحت وشوف الحي بيتغيّر</div>
+      </div>
+    </section>
+
+    <section class="s-panel" data-i="1">
+      <div class="s-inner">
+        <span class="s-eyebrow">تلات خطوات</span>
+        <h2>البلاغ بياخد أقل من دقيقة</h2>
+        <div class="s-steps">
+          <div class="s-step"><span class="n">1</span><div><div class="t">صوّر المشكلة</div><div class="d">حفرة، لمبة مطفية، زبالة، ماسورة مية، رصيف مكسور.</div></div></div>
+          <div class="s-step"><span class="n">2</span><div><div class="t">حدّد المكان</div><div class="d">الحي والشارع وأقرب علامة، عشان الناس تلاقيها بسهولة.</div></div></div>
+          <div class="s-step"><span class="n">3</span><div><div class="t">ابعتها لأهل الحي</div><div class="d">البلاغ بيظهر للكل، واللي عنده نفس المشكلة بيدوس «أنا كمان».</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s-panel" data-i="2">
+      <div class="s-inner">
+        <span class="s-eyebrow">بلاغك وصل</span>
+        <h2>والتانيين بيلاقوا نفس المشكلة</h2>
+        <p class="s-lead">كل «أنا كمان» بتزوّد وزن البلاغ، فبيطلع فوق في القايمة وياخد أولوية.</p>
+        <div class="s-stats">
+          <div class="s-stat"><b data-mirror="stTotal">0</b><span>بلاغ</span></div>
+          <div class="s-stat"><b data-mirror="stOpen">0</b><span>في الانتظار</span></div>
+          <div class="s-stat done"><b data-mirror="stDone">0</b><span>اتحل</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s-panel" data-i="3">
+      <div class="s-inner">
+        <span class="s-eyebrow ok">الحي اتحل ✓</span>
+        <h2>والحي بيتغيّر قدامك</h2>
+        <div class="s-fixes">
+          <div class="s-fix"><span class="tick">✓</span> اللمبة نورت والشارع بقى واضح</div>
+          <div class="s-fix"><span class="tick">✓</span> الحفرة اتصلحت ومحدش بيتعثر فيها</div>
+          <div class="s-fix"><span class="tick">✓</span> الزبالة اتشالت والريحة راحت</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s-panel" data-i="4">
+      <div class="s-inner">
+        <h2>شايف مشكلة في شارعك؟</h2>
+        <p class="s-lead">بلّغ في دقيقة، وخلي اللي حواليك يدوسوا «أنا كمان».</p>
+        <div class="s-btns">
+          <button class="s-btn primary" type="button" data-open-form>بلّغ عن مشكلة</button>
+          <a class="s-btn ghost" href="#reports">شوف البلاغات</a>
+        </div>
+        <div class="s-badges"><span class="s-chip">حفرة</span><span class="s-chip">لمبة</span><span class="s-chip">زبالة</span><span class="s-chip">مية</span><span class="s-chip">رصيف</span><span class="s-chip">تاني</span></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<div class="static-hero">
 <div class="topbg">
 <section class="hero wrap">
   <div class="hero-text">
@@ -211,6 +297,7 @@
   </div>
 </section>
 </div>
+</div>
 
 <main class="wrap">
   <section class="stats" aria-label="ملخص البلاغات">
@@ -316,6 +403,23 @@
 </dialog>
 
 <script src="app.js"></script>
+<script>
+(function () {
+  var d = document.documentElement;
+  if (!/(^|\s)try3d(\s|$)/.test(d.className)) return;
+  function off() { d.className = d.className.replace(/\btry3d\b/g, ''); }
+  if (!window.fetch) return off();
+  Promise.all(['three-p1.txt', 'three-p2.txt'].map(function (u) {
+    return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.text(); });
+  })).then(function (t) {
+    (0, eval)(t[0].replace(/\n$/, '') + t[1]);
+    var s = document.createElement('script');
+    s.src = 'hero3d.js';
+    s.onerror = off;
+    document.body.appendChild(s);
+  }).catch(off);
+})();
+</script>
 <script>
 // لمسات الواجهة: زر البطل، وميلان ثلاثي الأبعاد خفيف للكروت والمشهد
 (function () {
