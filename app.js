@@ -40,7 +40,11 @@ function api(path, opts) {
     },
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   }).then(function (res) {
-    if (!res.ok) throw new Error('http ' + res.status);
+    if (!res.ok) {
+      return res.json().catch(function () { return {}; }).then(function (j) {
+        throw new Error(j.message || 'http ' + res.status);
+      });
+    }
     return res.json();
   });
 }
