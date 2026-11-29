@@ -182,6 +182,7 @@ function shrink(file) {
 }
 
 let photo = null;
+let firstInput = 0; // وقت أول كتابة في الفورم، بيساعد نفرّق بين إنسان وبوت
 
 async function onPhoto(event) {
   const file = event.target.files[0];
@@ -218,6 +219,15 @@ function locate() {
   });
 }
 
+const ERRORS = {
+  rate_limited: 'بعتّ بلاغات كتير في وقت قصير. استنى شوية وجرّب تاني.',
+  duplicate: 'البلاغ ده اتبعت قبل كده.',
+  no_links: 'ممنوع حط لينكات في البلاغ.',
+  too_fast: 'استنى ثواني واكتب البلاغ بتفاصيله، وبعدين ابعته.',
+  blocked: 'مقدرناش نبعت البلاغ.',
+  busy: 'الموقع مزدحم دلوقتي. جرّب بعد شوية.',
+};
+
 async function submit(event) {
   event.preventDefault();
   const f = event.target;
@@ -246,6 +256,7 @@ async function submit(event) {
         p_type: f.type.value, p_desc: desc, p_hood: hood, p_place: place,
         p_photo: photo, p_lat: geo.dataset.lat ? Number(geo.dataset.lat) : null,
         p_lon: geo.dataset.lon ? Number(geo.dataset.lon) : null,
+        p_hp: f.website.value, p_ms: firstInput ? Date.now() - firstInput : 0,
       },
     });
     live = true;
@@ -254,12 +265,13 @@ async function submit(event) {
     markLiked(created.id);
   } catch (e) {
     btn.disabled = false;
-    msg.textContent = 'مقدرناش نبعت البلاغ دلوقتي. جرّب تاني بعد شوية.';
+    msg.textContent = ERRORS[String(e.message)] || 'مقدرناش نبعت البلاغ دلوقتي. جرّب تاني بعد شوية.';
     return;
   }
   btn.disabled = false;
 
   photo = null;
+  firstInput = 0;
   f.reset();
   delete geo.dataset.lat; delete geo.dataset.lon;
   document.getElementById('photoPrev').hidden = true;
@@ -282,6 +294,7 @@ async function boot() {
   document.getElementById('geoBtn').addEventListener('click', locate);
   document.getElementById('fPhoto').addEventListener('change', onPhoto);
   document.getElementById('reportForm').addEventListener('submit', submit);
+  document.getElementById('reportForm').addEventListener('input', function () { if (!firstInput) firstInput = Date.now(); });
   ['fType', 'fStatus', 'fSort'].forEach(function (id) {
     document.getElementById(id).addEventListener('change', render);
   });
