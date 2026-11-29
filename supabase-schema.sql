@@ -43,3 +43,83 @@ grant execute on function public.submit_hayyena_report(text,text,text,text,text,
 grant execute on function public.like_hayyena_report(uuid) to anon, authenticated;
 
 grant select on public.hayyena_reports to anon, authenticated;
+
+-- ===== الحماية من السبام =====
+create table if not exists public.hayyena_hits (
+  id bigserial primary key,
+  ip text not null,
+  kind text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists hayyena_hits_lookup on public.hayyena_hits (ip, kind, created_at);
+create table if not exists public.hayyena_likes (
+  report_id uuid not null references public.hayyena_reports(id) on delete cascade,
+  ip text not null,
+  created_at timestamptz not null default now(),
+  primary key (report_id, ip)
+);
+alter table public.hayyena_hits enable row level security;
+alter table public.hayyena_likes enable row level security;
+revoke all on public.hayyena_hits from anon, authenticated, public;
+revoke all on public.hayyena_likes from anon, authenticated, public;
+
+create or replace function public.hayyena_ip() returns text
+language plpgsql stable set search_path = public as $$
+declare h json;
+begin
+  h := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::json;
+  return md5('hy-v1:' || coalesce(h->>'cf-connecting-ip', h->>'x-real-ip', split_part(coalesce(h->>'x-forwarded-for',''), ',', 1), 'unknown'));
+end $$;
+
+drop function if exists public.submit_hayyena_report(text,text,text,text,text,double precision,double precision);
+create or replace function public.submit_hayyena_report(
+  p_type text, p_desc text, p_hood text, p_place text,
+  p_photo text default null, p_lat double precision default null, p_lon double precision default null,
+  p_hp text default null, p_ms integer default 0
+) returns public.hayyena_reports
+language plpgsql security definer set search_path = public as $$
+declare r public.hayyena_reports; v_ip text := public.hayyena_ip(); v_desc text := btrim(p_desc);
+begin
+  if coalesce(p_hp, '') <> '' then raise exception 'blocked'; end if;
+  if coalesce(p_ms, 0) < 3000 then raise exception 'too_fast'; end if;
+  if (length(v_desc) - length(replace(lower(v_desc), 'http', ''))) / 4 > 1 or lower(p_place) like '%http%' then
+    raise exception 'no_links';
+  end if;
+  delete from public.hayyena_hits where created_at < now() - interval '2 days';
+  if (select count(*) from public.hayyena_hits where ip = v_ip and kind = 'report' and created_at > now() - interval '1 hour') >= 3
+     or (select count(*) from public.hayyena_hits where ip = v_ip and kind = 'report' and created_at > now() - interval '1 day') >= 10 then
+    raise exception 'rate_limited';
+  end if;
+  if (select count(*) from public.hayyena_hits where kind = 'report' and created_at > now() - interval '1 hour') >= 200 then
+    raise exception 'busy';
+  end if;
+  if exists (select 1 from public.hayyena_reports where descr = v_desc and created_at > now() - interval '1 day') then
+    raise exception 'duplicate';
+  end if;
+  insert into public.hayyena_hits (ip, kind) values (v_ip, 'report');
+  insert into public.hayyena_reports (type, descr, hood, place, photo, lat, lon)
+  values (p_type, v_desc, btrim(p_hood), btrim(p_place), p_photo, p_lat, p_lon)
+  returning * into r;
+  return r;
+end $$;
+
+create or replace function public.like_hayyena_report(p_id uuid) returns integer
+language plpgsql security definer set search_path = public as $$
+declare v_ip text := public.hayyena_ip(); n integer;
+begin
+  if (select count(*) from public.hayyena_hits where ip = v_ip and kind = 'like' and created_at > now() - interval '1 hour') >= 30 then
+    raise exception 'rate_limited';
+  end if;
+  insert into public.hayyena_hits (ip, kind) values (v_ip, 'like');
+  insert into public.hayyena_likes (report_id, ip) values (p_id, v_ip) on conflict do nothing;
+  if found then
+    update public.hayyena_reports set likes = likes + 1 where id = p_id returning likes into n;
+  else
+    select likes into n from public.hayyena_reports where id = p_id;
+  end if;
+  return n;
+end $$;
+
+revoke all on function public.submit_hayyena_report(text,text,text,text,text,double precision,double precision,text,integer) from public;
+grant execute on function public.submit_hayyena_report(text,text,text,text,text,double precision,double precision,text,integer) to anon, authenticated;
+grant execute on function public.like_hayyena_report(uuid) to anon, authenticated;
