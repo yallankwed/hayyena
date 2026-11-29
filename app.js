@@ -83,6 +83,17 @@ function esc(t) {
   });
 }
 
+function deviceId() {
+  try {
+    let d = localStorage.getItem('hayyena.device.v1');
+    if (!d || !/^[A-Za-z0-9-]{16,64}$/.test(d)) {
+      d = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2));
+      localStorage.setItem('hayyena.device.v1', d);
+    }
+    return d;
+  } catch (e) { return null; }
+}
+
 function liked() {
   try { return JSON.parse(localStorage.getItem(LIKES) || '[]'); } catch (e) { return []; }
 }
@@ -154,7 +165,7 @@ function like(id) {
   markLiked(id);
   render();
   if (live) {
-    api('rpc/like_hayyena_report', { method: 'POST', body: { p_id: id } })
+    api('rpc/like_hayyena_report', { method: 'POST', body: { p_id: id, p_device: deviceId() } })
       .then(function (n) { if (typeof n === 'number') { r.likes = n; render(); } })
       .catch(function () {});
   }
@@ -260,7 +271,7 @@ async function submit(event) {
         p_type: f.type.value, p_desc: desc, p_hood: hood, p_place: place,
         p_photo: photo, p_lat: geo.dataset.lat ? Number(geo.dataset.lat) : null,
         p_lon: geo.dataset.lon ? Number(geo.dataset.lon) : null,
-        p_hp: f.website.value, p_ms: firstInput ? Date.now() - firstInput : 0,
+        p_hp: f.website.value, p_device: deviceId(), p_ms: firstInput ? Date.now() - firstInput : 0,
       },
     });
     live = true;
