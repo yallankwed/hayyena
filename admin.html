@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>لوحة الإدارة — حيّنا</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:#f4f6f8;color:#1b2430}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+.login{max-width:380px;margin:12vh auto}
+label{display:block;margin:10px 0 4px;font-size:14px}
+input,select{width:100%;padding:10px;border:1px solid #cfd6de;border-radius:10px;font:inherit}
+button{font:inherit;padding:9px 14px;border:0;border-radius:10px;background:#1b6ef3;color:#fff;cursor:pointer}
+button.ghost{background:#e8edf3;color:#1b2430}button.danger{background:#d93636}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.meta{color:#5b6775;font-size:13px;margin:4px 0}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;background:#e8edf3}
+.st-new{background:#ffe9c7}.st-sent{background:#d6e8ff}.st-done{background:#d3f2dc}
+img.p{max-width:100%;max-height:200px;border-radius:10px;margin-top:6px}
+.msg{color:#d93636;font-size:14px;min-height:20px}
+.stats{display:flex;gap:8px;margin-bottom:12px}.stats div{flex:1;background:#fff;border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" class="card login" hidden>
+    <h1>حيّنا — الإدارة</h1>
+    <form id="lf">
+      <label for="em">الإيميل</label><input id="em" type="email" autocomplete="username" dir="ltr" required />
+      <label for="pw">كلمة السر</label><input id="pw" type="password" autocomplete="current-password" dir="ltr" required />
+      <p class="msg" id="lmsg"></p>
+      <button type="submit">دخول</button>
+    </form>
+  </div>
+  <div id="app" hidden>
+    <div class="bar"><h1>إدارة بلاغات حيّنا</h1>
+      <div class="row"><button class="ghost" id="refresh" type="button">تحديث</button><button class="ghost" id="out" type="button">خروج</button></div></div>
+    <div class="stats"><div><b id="sNew">0</b>جديد</div><div><b id="sSent">0</b>اتبلغ</div><div><b id="sDone">0</b>اتحل</div></div>
+    <div class="card"><label for="flt">فلتر الحالة</label>
+      <select id="flt"><option value="">الكل</option><option value="new">جديد</option><option value="sent">اتبلغ</option><option value="done">اتحل</option></select></div>
+    <p class="msg" id="amsg"></p>
+    <div id="list"></div>
+  </div>
+  <p id="deny" class="card" hidden>الحساب ده مش أدمن.</p>
+</div>
+<script>
+var sb = window.supabase.createClient('https://csuspnpjdwyymwwjtjcr.supabase.co', 'sb_publishable_CFD8ycA9Kb3MSLN141raTQ_ZSggDnyv');
+var TYPES = { hole:'حفرة', lamp:'لمبة', garbage:'زبالة', water:'مية', walk:'رصيف', other:'تاني' };
+var ST = { new:'جديد', sent:'اتبلغ', done:'اتحل' };
+var $ = function (id) { return document.getElementById(id); };
+var rows = [];
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function show(which){ ['login','app','deny'].forEach(function(k){ $(k).hidden = k !== which; }); }
+async function gate(){
+  var s = await sb.auth.getSession();
+  if (!s.data.session) { show('login'); return; }
+  var r = await sb.rpc('is_hayyena_admin');
+  if (r.data !== true) { show('deny'); return; }
+  show('app'); load();
+}
+async function load(){
+  $('amsg').textContent = '';
+  var r = await sb.from('hayyena_reports').select('*').order('created_at',{ascending:false}).limit(200);
+  if (r.error) { $('amsg').textContent = 'مقدرناش نحمّل البلاغات.'; return; }
+  rows = r.data; draw();
+}
+function draw(){
+  var f = $('flt').value;
+  ['new','sent','done'].forEach(function(k){ $('s'+k[0].toUpperCase()+k.slice(1)).textContent = rows.filter(function(x){return x.status===k;}).length; });
+  $('list').innerHTML = rows.filter(function(x){return !f||x.status===f;}).map(function(x){
+    return '<div class="card"><div class="row"><span class="tag">'+esc(TYPES[x.type]||'تاني')+'</span><span class="tag st-'+esc(x.status)+'">'+esc(ST[x.status]||'')+'</span><span class="meta">👍 '+x.likes+'</span></div>'
+    +'<p>'+esc(x.descr)+'</p><p class="meta">'+esc(x.hood)+' · '+esc(x.place)+' · '+new Date(x.created_at).toLocaleString('ar-EG')+'</p>'
+    +(x.photo?'<img class="p" alt="صورة" src="'+esc(x.photo)+'" />':'')
+    +'<div class="row" style="margin-top:10px">'
+    +['new','sent','done'].map(function(k){return '<button class="'+(x.status===k?'':'ghost')+'" data-id="'+esc(x.id)+'" data-st="'+k+'" '+(x.status===k?'disabled':'')+'>'+ST[k]+'</button>';}).join('')
+    +'<button class="danger" data-del="'+esc(x.id)+'">مسح</button></div></div>';
+  }).join('') || '<p class="card">مفيش بلاغات.</p>';
+}
+$('list').addEventListener('click', async function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.st) {
+    b.disabled = true;
+    var r = await sb.rpc('set_hayyena_status',{p_id:b.dataset.id,p_status:b.dataset.st});
+    if (r.error) { $('amsg').textContent = 'مقدرناش نغيّر الحالة.'; b.disabled = false; return; }
+    var x = rows.find(function(y){return y.id===b.dataset.id;}); if (x) x.status = b.dataset.st; draw();
+  } else if (b.dataset.del) {
+    if (!confirm('تمسح البلاغ ده نهائي؟')) return;
+    var d = await sb.rpc('delete_hayyena_report',{p_id:b.dataset.del});
+    if (d.error) { $('amsg').textContent = 'مقدرناش نمسح البلاغ.'; return; }
+    rows = rows.filter(function(y){return y.id!==b.dataset.del;}); draw();
+  }
+});
+$('flt').addEventListener('change', draw);
+$('refresh').addEventListener('click', load);
+$('out').addEventListener('click', async function(){ await sb.auth.signOut(); show('login'); });
+$('lf').addEventListener('submit', async function(e){
+  e.preventDefault(); $('lmsg').textContent = '';
+  var r = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+  if (r.error) { $('lmsg').textContent = 'الإيميل أو كلمة السر غلط.'; return; }
+  gate();
+});
+gate();
+</script>
+</body>
+</html>
